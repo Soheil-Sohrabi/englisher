@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Englisher | Learn English online in short daily lessons</title>
+<link rel="icon" href="/favicon.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Englisher is an English learning app: 5 units, 20 chapters and 4 kinds of exercises, with XP, streaks and progress saved on your device.">
+<meta name="theme-color" content="#4a12e8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#4a12e8;--p2:#b264e6;--p3:#efe8ff;--ink:#16112b;--mut:#6d6888;--bg:#f2f1f6;--ok:#14a46c;--bad:#e5484d;--r:26px;font-family:Raleway,system-ui,sans-serif;color:var(--ink)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.stage{min-height:100vh;display:grid;grid-template-columns:1fr;place-items:center;position:relative}
+.stage:before{content:"";position:fixed;inset:auto 0 0 0;height:55vh;background:var(--p);clip-path:polygon(0 30%,100% 75%,100% 100%,0 100%);z-index:0}
+.pitch{display:none}
+@media (min-width:1000px){.stage{grid-template-columns:minmax(0,520px) 430px;gap:70px;justify-content:center;padding:40px}.pitch{display:block;position:relative;z-index:1}}
+.pitch h1{font-size:54px;line-height:1.02;font-weight:800;letter-spacing:-.02em}
+.pitch h1 em{font-style:normal;color:var(--p)}
+.pitch p{margin-top:18px;font-size:18px;line-height:1.6;color:var(--mut);max-width:440px}
+.pitch ul{list-style:none;padding:0;margin-top:26px;display:grid;gap:12px}
+.pitch li{display:flex;gap:12px;align-items:center;font-weight:600}
+.pitch li b{width:34px;height:34px;border-radius:11px;background:var(--p3);color:var(--p);display:grid;place-items:center;font-size:15px}
+.phone{position:relative;z-index:1;width:100%;max-width:430px;height:100vh;background:#fff;overflow:hidden;overflow:clip;display:flex;flex-direction:column}
+@media (min-width:500px){.phone{height:min(880px,calc(100vh - 48px));border-radius:44px;box-shadow:0 40px 90px -30px rgba(40,10,120,.45),0 0 0 10px #fff,0 0 0 11px #e3e0ee}}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.scr[hidden]{display:flex;transform:translateX(30px);opacity:0;pointer-events:none;visibility:hidden}
+.scroll{overflow-y:auto;flex:1;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+/* welcome */
+.w-hero{position:relative;flex:1;border-radius:0 0 90px 0;overflow:hidden;background:#2a0a8a}
+.w-hero img{width:100%;height:100%;object-fit:cover;opacity:.55;mix-blend-mode:luminosity;transform:scale(1.06);animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.14) translate(-2%,1%)}}
+.w-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,18,232,.55),rgba(74,18,232,.85))}
+.w-copy{position:absolute;left:30px;right:30px;bottom:56px;z-index:1;color:#fff}
+.w-copy h2{font-size:40px;line-height:1.08;font-weight:800}
+.w-copy p{margin-top:12px;opacity:.85;line-height:1.5}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;position:absolute;top:0;left:0;right:0;z-index:2;color:#fff}
+.avatar{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--p);font-weight:800;display:grid;place-items:center;font-size:15px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.burger{width:28px;display:grid;gap:6px}.burger i{height:2px;background:#fff;border-radius:2px}.burger i:last-child{width:60%}
+.cta{margin:26px auto 34px;display:block;width:calc(100% - 100px);padding:17px;border-radius:40px;background:var(--p);color:#fff;font-weight:700;letter-spacing:.14em;font-size:13px;transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(74,18,232,.7)}
+.cta:active{transform:translateY(1px) scale(.98)}
+/* headers */
+.head{position:relative;color:#fff;padding:86px 30px 34px;border-radius:0 0 0 80px;overflow:hidden;background:var(--p)}
+.head img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;mix-blend-mode:luminosity}
+.head>*{position:relative}
+.head small{font-size:15px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.head h2{font-size:30px;font-weight:800;margin-top:4px}
+.head .sub{opacity:.85;margin-top:4px;text-transform:uppercase;letter-spacing:.03em}
+.back{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px;transition:background .2s}
+.back:hover{background:rgba(255,255,255,.18)}
+.stats{display:flex;gap:10px;margin-top:16px}
+.pill{background:rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:7px 12px;border-radius:20px;font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center}
+/* units */
+.units{padding:26px 34px 40px;display:grid;gap:18px}
+.unit{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:16px 18px;border-radius:18px;color:#fff;background:var(--p);transition:transform .25s,box-shadow .25s;opacity:0;animation:up .5s forwards}
+.unit:nth-child(even){background:var(--p2)}
+.unit:hover{transform:translateY(-3px);box-shadow:0 16px 30px -14px rgba(74,18,232,.8)}
+.unit b{display:block;font-size:14px;letter-spacing:.04em}
+.unit span{font-size:16px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ring{--v:0;width:44px;height:44px;border-radius:50%;background:conic-gradient(#fff calc(var(--v)*1%),rgba(255,255,255,.28) 0);display:grid;place-items:center;flex:none;transition:--v .6s}
+.ring i{width:38px;height:38px;border-radius:50%;background:inherit;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700}
+.unit .ring i{background:var(--p)}.unit:nth-child(even) .ring i{background:var(--p2)}
+.head .ring{width:54px;height:54px;position:absolute;right:30px;top:96px}.head .ring i{width:48px;height:48px;background:var(--p);font-size:12px}
+/* chapters */
+.chap{padding:24px 34px 0}
+.ch{display:grid;grid-template-columns:78px 1fr auto;align-items:center;width:100%;text-align:left;padding:15px 0;border-bottom:2px solid #d9c9f7;font-size:13px;transition:padding .2s,color .2s}
+.ch:hover{padding-left:6px;color:var(--p)}
+.ch b{font-size:13px}
+.ch .pct{font-weight:700}
+.ch.done .pct{color:var(--ok)}
+.sec{padding:26px 34px 10px;color:var(--p);font-weight:700;font-size:17px}
+.ex{display:flex;gap:14px;overflow-x:auto;padding:4px 34px 34px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ex::-webkit-scrollbar{display:none}
+.exc{flex:none;width:104px;height:122px;border-radius:16px;background:var(--p);color:#fff;display:grid;place-items:center;align-content:center;gap:12px;font-weight:700;font-size:14px;scroll-snap-align:start;transition:transform .25s,box-shadow .25s}
+.exc:nth-child(even){background:var(--p2)}
+.exc:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 16px 26px -12px rgba(74,18,232,.8)}
+.exc svg{width:38px;height:38px}
+/* quiz */
+.qtop{display:flex;align-items:center;gap:14px;padding:22px 24px}
+.qtop .back{color:var(--ink)}
+.qtop .back:hover{background:var(--p3)}
+.bar{flex:1;height:12px;border-radius:10px;background:var(--p3);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--p2));border-radius:10px;transition:width .4s}
+.hearts{font-weight:800;color:var(--bad);font-size:15px}
+.qbody{flex:1;padding:10px 28px 20px;display:flex;flex-direction:column}
+.qkind{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--p2);font-weight:800}
+.qq{font-size:24px;font-weight:700;line-height:1.3;margin-top:10px}
+.qq u{text-decoration:none;border-bottom:3px solid var(--p2);padding:0 18px}
+.speak{margin:22px auto 4px;width:94px;height:94px;border-radius:30px;background:var(--p);color:#fff;display:grid;place-items:center;box-shadow:0 16px 30px -12px rgba(74,18,232,.8);transition:transform .2s}
+.speak:hover{transform:scale(1.05)}.speak:active{transform:scale(.95)}
+.speak svg{width:42px}
+.opts{display:grid;gap:12px;margin-top:24px}
+.opt{padding:16px 18px;border-radius:16px;border:2px solid #e4e0f0;text-align:left;font-weight:600;font-size:16px;transition:border-color .2s,background .2s,transform .15s}
+.opt:hover{border-color:var(--p2);background:#faf7ff}
+.opt:active{transform:scale(.98)}
+.opt.ok{border-color:var(--ok);background:#e8f8f1;color:#0b6b46}
+.opt.no{border-color:var(--bad);background:#fdeceb;color:#a3292d;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.type{margin-top:24px;width:100%;padding:16px 18px;border-radius:16px;border:2px solid #e4e0f0;font:inherit;font-size:18px;outline:none;transition:border-color .2s}
+.type:focus{border-color:var(--p)}
+.hint{margin-top:10px;color:var(--mut);font-size:14px}
+.qfoot{padding:16px 28px 30px;border-top:1px solid #eee;transition:background .3s}
+.qfoot.good{background:#e8f8f1}.qfoot.badf{background:#fdeceb}
+.msg{font-weight:800;margin-bottom:12px;min-height:22px}
+.qfoot.good .msg{color:var(--ok)}.qfoot.badf .msg{color:var(--bad)}
+.go{width:100%;padding:17px;border-radius:40px;background:var(--p);color:#fff;font-weight:800;letter-spacing:.1em;font-size:13px;transition:transform .2s,opacity .2s}
+.go:disabled{opacity:.35;cursor:default}
+.go:not(:disabled):hover{transform:translateY(-2px)}
+/* result */
+.res{flex:1;display:grid;place-items:center;text-align:center;padding:40px 30px}
+.res .big{font-size:76px;font-weight:800;color:var(--p);line-height:1}
+.res h3{font-size:26px;margin-top:10px}
+.res p{color:var(--mut);margin-top:10px;line-height:1.5}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-10px;width:9px;height:14px;border-radius:2px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(900px) rotate(540deg);opacity:.2}}
+/* profile sheet */
+.sheet{position:absolute;inset:auto 0 0 0;background:#fff;border-radius:30px 30px 0 0;padding:28px 30px 34px;box-shadow:0 -20px 50px rgba(20,0,80,.25);transform:translateY(105%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s;z-index:5}
+.sheet.open{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.sheet h3{font-size:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.grid3 div{background:var(--p3);border-radius:16px;padding:14px 8px;text-align:center}
+.grid3 b{display:block;font-size:22px;color:var(--p)}
+.grid3 span{font-size:12px;color:var(--mut)}
+.reset{color:var(--bad);font-weight:700;margin-top:6px}
+.dim{position:absolute;inset:0;background:rgba(20,0,60,.35);opacity:0;pointer-events:none;transition:opacity .3s;z-index:4}
+.dim.open{opacity:1;pointer-events:auto}
+:focus-visible{outline:3px solid var(--p2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.unit{opacity:1}}
+</style>
+<link rel="canonical" href="https://englisher-soheil.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Englisher">
+<meta property="og:title" content="Englisher | Website by Soheil Sohrabi">
+<meta property="og:description" content="English learning app with 20 chapters, spoken listening quizzes, XP and daily streaks.">
+<meta property="og:url" content="https://englisher-soheil.netlify.app/">
+<meta property="og:image" content="https://soheilsohrabi.com/assets/og/englisher.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Englisher website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Englisher | Website by Soheil Sohrabi">
+<meta name="twitter:description" content="English learning app with 20 chapters, spoken listening quizzes, XP and daily streaks.">
+<meta name="twitter:image" content="https://soheilsohrabi.com/assets/og/englisher.jpg">
+</head>
+<body>
+<div class="stage">
+  <section class="pitch" aria-label="About Englisher">
+    <h1>Learn English in <em>ten minutes</em> a day.</h1>
+    <p>Englisher splits English into 5 units and 20 short chapters. Every chapter is a quick game of vocabulary, grammar, listening and spelling, and your progress stays on this device.</p>
+    <ul>
+      <li><b>5</b>units, from greetings to lifestyle</li>
+      <li><b>4</b>exercise types, with real spoken audio</li>
+      <li><b>XP</b>points, hearts and a daily streak</li>
+    </ul>
+  </section>
+
+  <main class="phone" id="app">
+    <!-- welcome -->
+    <section class="scr" id="s-welcome" aria-label="Welcome">
+      <div class="top"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><button class="avatar" data-profile aria-label="Your progress">EN</button></div>
+      <div class="w-hero"><img src="img/f186094327.webp" alt="A woman laughing while she reads a book at her desk"><div class="w-copy"><h2>Easy and quick. Learn English online!</h2><p>Short lessons, real audio, and a streak that keeps you coming back.</p></div></div>
+      <button class="cta" data-go="units">START</button>
+    </section>
+
+    <!-- units -->
+    <section class="scr" id="s-units" hidden aria-label="Main units">
+      <div class="scroll">
+        <header class="head"><img src="img/f194219301.webp" alt="">
+          <div class="top"><button class="back" data-go="welcome" aria-label="Back">&#8249;</button><button class="avatar" data-profile aria-label="Your progress">EN</button></div>
+          <small>English</small><h2>MAIN UNITS</h2>
+          <div class="stats"><span class="pill" id="xp">0 XP</span><span class="pill" id="streak">0 day streak</span></div>
+        </header>
+        <div class="units" id="units"></div>
+      </div>
+    </section>
+
+    <!-- unit -->
+    <section class="scr" id="s-unit" hidden aria-label="Unit">
+      <div class="scroll">
+        <header class="head" style="border-radius:0 0 80px 0">
+          <div class="top"><button class="back" data-go="units" aria-label="Back to units">&#8249;</button><span style="letter-spacing:.06em">ENGLISH</span><button class="avatar" data-profile aria-label="Your progress">EN</button></div>
+          <h2 id="u-title">UNIT</h2><p class="sub" id="u-sub"></p>
+          <div class="ring" id="u-ring"><i>0%</i></div>
+        </header>
+        <div class="chap" id="chapters"></div>
+        <p class="sec" id="ex-title">General exercises</p>
+        <div class="ex" id="ex"></div>
+      </div>
+    </section>
+
+    <!-- quiz -->
+    <section class="scr" id="s-quiz" hidden aria-label="Lesson">
+      <div class="qtop"><button class="back" data-quit aria-label="Leave lesson">&#10005;</button><div class="bar" role="progressbar" aria-label="Lesson progress"><i id="qbar"></i></div><span class="hearts" id="hearts" aria-label="Hearts left">&#9829; 3</span></div>
+      <div class="qbody" id="qbody"></div>
+      <div class="qfoot" id="qfoot"><p class="msg" id="qmsg" aria-live="polite"></p><button class="go" id="qgo" disabled>CHECK</button></div>
+    </section>
+
+    <!-- result -->
+    <section class="scr" id="s-res" hidden aria-label="Lesson result">
+      <div class="res"><div><div class="big" id="r-big">+40</div><h3 id="r-h">Chapter complete</h3><p id="r-p"></p><button class="cta" data-go="unit" style="width:240px">CONTINUE</button></div></div>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+    </section>
+
+    <div class="dim" id="dim"></div>
+    <aside class="sheet" id="sheet" aria-label="Your progress" aria-hidden="true">
+      <h3>Your progress</h3>
+      <div class="grid3"><div><b id="p-xp">0</b><span>XP</span></div><div><b id="p-st">0</b><span>day streak</span></div><div><b id="p-ch">0/20</b><span>chapters</span></div></div>
+      <p style="color:var(--mut);line-height:1.5;font-size:14px">Progress is saved in this browser only. Nothing is sent anywhere.</p>
+      <button class="reset" id="reset">Reset progress</button>
+    </aside>
+  </main>
+</div>
+<p style="position:fixed;bottom:6px;left:0;right:0;text-align:center;font-size:11px;color:#fff;opacity:.75;z-index:2;pointer-events:none">Designed &amp; coded by Soheil Sohrabi · Photos: Shixart1985 (CC BY 2.0), Aaron Burden, rawpixel (CC0) via Wikimedia Commons</p>
+
+<script>
+const UNITS=[
+ {t:'Introduction',ch:[
+  ['Greetings',[['hello','a friendly word when you meet someone','She said ___ and smiled.'],['goodbye','what you say when you leave','We said ___ at the station.'],['please','a polite word when you ask for something','Can I have water, ___?'],['thanks','a short way to say you are grateful','___ for your help!'],['welcome','what you say to a new guest','___ to our home.']]],
+  ['Numbers',[['seven','the number after six','A week has ___ days.'],['twelve','the number of months in a year','There are ___ months in a year.'],['hundred','ten times ten','The jacket costs one ___ pounds.'],['first','number one in a list','January is the ___ month.'],['half','one of two equal parts','I ate ___ of the pizza.']]],
+  ['Family',[['mother','your female parent','My ___ cooks on Sundays.'],['brother','a boy with the same parents as you','My ___ is two years older.'],['cousin','the child of your aunt or uncle','My ___ lives in Spain.'],['parents','your mother and father','My ___ met at university.'],['daughter','a female child','Their ___ is five.']]],
+  ['Daily routine',[['breakfast','the first meal of the day','I have toast for ___.'],['wake','to stop sleeping','I ___ up at seven.'],['shower','you stand under it to wash','I take a ___ every morning.'],['commute','the trip to work or school','My ___ takes twenty minutes.'],['bedtime','the time you go to sleep','My ___ is eleven o\'clock.']]]]},
+ {t:'Jobs and school',ch:[
+  ['School',[['teacher','a person who helps students learn','Our ___ gave us homework.'],['homework','school work you do at home','I finish my ___ after dinner.'],['exam','a test of what you know','The ___ is on Friday.'],['library','a place full of books to borrow','I study in the ___.'],['subject','maths, history or art, for example','My favourite ___ is art.']]],
+  ['Jobs',[['nurse','a person who cares for sick people','The ___ checked my temperature.'],['chef','a person who cooks in a restaurant','The ___ made fresh pasta.'],['salary','the money you earn for a job','She asked for a higher ___.'],['office','a room where people work at desks','Her ___ is on the third floor.'],['manager','a person in charge of a team','The ___ runs the weekly meeting.']]],
+  ['Job interview',[['interview','a meeting to decide if you get a job','My ___ is at ten tomorrow.'],['skills','things you are good at','List your ___ on your CV.'],['experience','what you learned from past work','I have three years of ___.'],['hire','to give someone a job','They want to ___ two designers.'],['strength','something you do very well','My biggest ___ is teamwork.']]],
+  ['University',[['degree','what you get after finishing university','She has a ___ in biology.'],['lecture','a talk given to many students','The ___ starts at nine.'],['campus','the land and buildings of a university','We live on ___.'],['graduate','to finish your studies','I will ___ next summer.'],['essay','a long piece of writing on one topic','My ___ is due on Monday.']]]]},
+ {t:'Food and drinks',ch:[
+  ['Fruit and vegetables',[['apple','a round red or green fruit','An ___ a day is healthy.'],['carrot','a long orange vegetable','Rabbits love a ___.'],['lemon','a sour yellow fruit','Add ___ to the tea.'],['onion','a vegetable that can make you cry','Cut the ___ into small pieces.'],['grapes','small round fruit that grow in bunches','We bought green ___.']]],
+  ['At the café',[['coffee','a hot drink made from beans','A black ___, please.'],['menu','the list of food you can order','Can I see the ___?'],['bill','the paper that shows what you pay','Could we have the ___?'],['takeaway','food you take with you','Is this to eat in or ___?'],['sugar','it makes drinks sweet','No ___ in my tea, thanks.']]],
+  ['Cooking',[['boil','to heat water until it bubbles','___ the pasta for ten minutes.'],['oven','you bake bread inside it','Put the cake in the ___.'],['recipe','instructions to make a dish','This ___ needs three eggs.'],['slice','a thin flat piece','Can I have a ___ of bread?'],['spicy','hot in taste, like chilli','This curry is very ___.']]],
+  ['Restaurant',[['waiter','a person who serves your food','The ___ brought our drinks.'],['order','to ask for food','Are you ready to ___?'],['dessert','sweet food after the main meal','I chose ice cream for ___.'],['booking','a table saved for you','We have a ___ for two.'],['tip','extra money for good service','We left a ten per cent ___.']]]]},
+ {t:'Places and directions',ch:[
+  ['The city',[['bridge','it takes a road over a river','Walk over the ___.'],['museum','a building with art or history','The ___ is free on Sundays.'],['square','an open space in a town','Meet me in the main ___.'],['bakery','a shop that sells bread','The ___ opens at six.'],['park','a green space with trees','Let\'s run in the ___.']]],
+  ['Directions',[['left','the opposite of right','Turn ___ at the lights.'],['straight','not turning','Go ___ on for 200 metres.'],['corner','where two streets meet','The bank is on the ___.'],['opposite','on the other side, facing','The café is ___ the station.'],['near','not far','Is the hotel ___ here?']]],
+  ['Transport',[['ticket','paper or app that lets you travel','I bought a return ___.'],['platform','where you wait for a train','The train leaves from ___ 4.'],['delay','when something is late','There is a ___ of ten minutes.'],['bus','a big vehicle for many passengers','The ___ stops outside my house.'],['airport','where planes take off','We got to the ___ early.']]],
+  ['Travel',[['passport','the document you need to cross borders','Don\'t forget your ___!'],['luggage','your bags and suitcases','My ___ was too heavy.'],['abroad','in another country','She studied ___ for a year.'],['guide','a person who shows tourists around','Our ___ spoke four languages.'],['souvenir','a small thing you bring home from a trip','I bought a ___ for my sister.']]]]},
+ {t:'Lifestyle',ch:[
+  ['Hobbies',[['painting','making pictures with colour','Her hobby is ___.'],['reading','looking at books for fun','I love ___ before bed.'],['gardening','growing plants and flowers','___ keeps me calm.'],['guitar','an instrument with six strings','He plays the ___.'],['chess','a board game with kings and queens','We play ___ on Fridays.']]],
+  ['Sport',[['team','a group that plays together','Our ___ won the match.'],['coach','a person who trains players','The ___ shouted from the side.'],['score','the number of points','What is the ___?'],['swim','to move through water','I ___ twice a week.'],['match','a game between two sides','The ___ starts at eight.']]],
+  ['Health',[['doctor','a person who treats illness','I need to see a ___.'],['headache','a pain in your head','I have a bad ___.'],['sleep','rest your body at night','Try to ___ eight hours.'],['exercise','moving your body to stay fit','Daily ___ is good for you.'],['healthy','good for your body','She eats ___ food.']]],
+  ['Weekend',[['relax','to rest and feel calm','I ___ on Sunday mornings.'],['picnic','a meal you eat outside','We had a ___ in the park.'],['cinema','where you watch films','Let\'s go to the ___.'],['visit','to go and see someone','We ___ my grandparents.'],['market','a place with stalls selling food','I buy fruit at the ___.']]]]}
+];
+const EX=[
+ {k:'vocab',n:'Vocabulary',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h11a3 3 0 0 1 3 3v12H7a3 3 0 0 1-3-3Z"/><path d="M4 17a3 3 0 0 1 3-3h11"/></svg>'},
+ {k:'grammar',n:'Grammar',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h10l3 3v15H6Z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>'},
+ {k:'listen',n:'Listening',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>'},
+ {k:'write',n:'Writing',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="M13 7l4 4"/></svg>'}
+];
+const KEY='englisher.v1';
+let S=JSON.parse(localStorage.getItem(KEY)||'{}');S.done=S.done||{};S.xp=S.xp||0;S.streak=S.streak||0;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const $=s=>document.querySelector(s);
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+let cur={u:0};
+function chPct(u,c){return S.done[u+'-'+c]||0}
+function unitPct(u){const a=UNITS[u].ch.map((_,c)=>chPct(u,c));return Math.round(a.reduce((x,y)=>x+y,0)/a.length)}
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.hidden=s.id!=='s-'+id);if(id==='units')renderUnits();if(id==='unit')renderUnit();const f=$('#s-'+id+' button');}
+function stats(){$('#xp').textContent=S.xp+' XP';$('#streak').textContent=S.streak+' day streak'}
+function renderUnits(){stats();$('#units').innerHTML=UNITS.map((u,i)=>`<button class="unit" style="animation-delay:${i*70}ms" data-unit="${i}"><span><b>UNIT ${i+1}</b>${u.t}</span><span class="ring" style="--v:${unitPct(i)}"><i>${unitPct(i)}%</i></span></button>`).join('')}
+function renderUnit(){const u=UNITS[cur.u],p=unitPct(cur.u);$('#u-title').textContent='UNIT '+(cur.u+1);$('#u-sub').textContent=u.t;const r=$('#u-ring');r.style.setProperty('--v',p);r.firstElementChild.textContent=p+'%';
+ $('#chapters').innerHTML=u.ch.map((c,i)=>`<button class="ch ${chPct(cur.u,i)>=100?'done':''}" data-ch="${i}"><b>Chapter ${i+1}</b><span>${c[0]}</span><span class="pct">${chPct(cur.u,i)}%</span></button>`).join('');
+ $('#ex-title').textContent='General exercises unit '+(cur.u+1);$('#ex').innerHTML=EX.map(e=>`<button class="exc" data-ex="${e.k}">${e.i}${e.n}</button>`).join('')}
+// questions
+function words(u,c){return c==null?UNITS[u].ch.flatMap(x=>x[1]):UNITS[u].ch[c][1]}
+function allWords(){return UNITS.flatMap(u=>u.ch.flatMap(c=>c[1]))}
+function distract(w,key,n=3){return shuffle(allWords().filter(x=>x[0]!==w[0])).slice(0,n).map(x=>x[key])}
+function makeQ(w,kind){
+ if(kind==='vocab')return{kind:'Vocabulary',html:`What does <b>“${w[0]}”</b> mean?`,opts:shuffle([w[1],...distract(w,1)]),ans:w[1]};
+ if(kind==='grammar')return{kind:'Fill the gap',html:w[2].replace('___','<u></u>'),opts:shuffle([w[0],...distract(w,0)]),ans:w[0]};
+ if(kind==='listen')return{kind:'Listening',html:'Tap the button and pick the word you hear.',say:w[0],opts:shuffle([w[0],...distract(w,0)]),ans:w[0]};
+ return{kind:'Writing',html:`Type the word that means <b>“${w[1]}”</b>.`,type:true,ans:w[0],hint:`${w[0].length} letters, starts with “${w[0][0]}”`};
+}
+let Q=[],qi=0,hearts=3,right=0,answered=false,mode=null;
+function start(m){mode=m;const kinds=['vocab','grammar','listen','write'];
+ if(m.ch!=null){Q=shuffle(words(cur.u,m.ch)).map((w,i)=>makeQ(w,kinds[i%4]))}
+ else{Q=shuffle(words(cur.u)).slice(0,6).map(w=>makeQ(w,m.ex))}
+ qi=0;hearts=3;right=0;show('quiz');renderQ()}
+function speak(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}
+function renderQ(){answered=false;const q=Q[qi];$('#qbar').style.width=(qi/Q.length*100)+'%';$('#hearts').innerHTML='&#9829; '+hearts;
+ $('#qfoot').className='qfoot';$('#qmsg').textContent='';const go=$('#qgo');go.textContent='CHECK';go.disabled=true;
+ let h=`<p class="qkind">${q.kind}</p><p class="qq">${q.html}</p>`;
+ if(q.say)h+=`<button class="speak" id="say" aria-label="Play the word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`;
+ if(q.type)h+=`<input class="type" id="typed" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"><p class="hint">${q.hint}</p>`;
+ else h+=`<div class="opts">${q.opts.map(o=>`<button class="opt">${o}</button>`).join('')}</div>`;
+ $('#qbody').innerHTML=h;
+ if(q.say){$('#say').onclick=()=>speak(q.say);setTimeout(()=>speak(q.say),350)}
+ if(q.type){const t=$('#typed');t.focus();t.oninput=()=>go.disabled=!t.value.trim();t.onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)go.click()}}
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(answered)return;document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel','ok','no'));b.classList.add('sel');document.querySelectorAll('.opt').forEach(x=>x.style.borderColor=x===b?'var(--p)':'');go.disabled=false});
+}
+$('#qgo').onclick=()=>{const q=Q[qi],go=$('#qgo');
+ if(answered){qi++;if(qi>=Q.length||hearts<=0)return finish();return renderQ()}
+ let val;if(q.type)val=$('#typed').value.trim().toLowerCase();else{const s=document.querySelector('.opt.sel');val=s&&s.textContent}
+ const ok=val===q.ans;answered=true;
+ if(!q.type)document.querySelectorAll('.opt').forEach(x=>{x.style.borderColor='';if(x.textContent===q.ans)x.classList.add('ok');else if(x.classList.contains('sel'))x.classList.add('no')});
+ if(ok){right++;$('#qfoot').className='qfoot good';$('#qmsg').textContent=['Great job!','Correct!','Nice one!','Perfect!'][qi%4]}
+ else{hearts--;$('#hearts').innerHTML='&#9829; '+hearts;$('#qfoot').className='qfoot badf';$('#qmsg').textContent='Answer: '+q.ans}
+ go.textContent=hearts<=0?'SEE RESULT':'CONTINUE';$('#qbar').style.width=((qi+1)/Q.length*100)+'%'};
+function finish(){const pct=Math.round(right/Q.length*100),xp=right*10;S.xp+=xp;
+ const today=new Date().toDateString();if(S.last!==today){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=today}
+ if(mode.ch!=null){const k=cur.u+'-'+mode.ch;S.done[k]=Math.max(S.done[k]||0,pct)}
+ save();$('#r-big').textContent='+'+xp;$('#r-h').textContent=hearts<=0?'Out of hearts':pct===100?'Perfect score!':'Lesson complete';
+ $('#r-p').textContent=`${right} of ${Q.length} correct · ${S.streak} day streak`;show('res');
+ if(pct>=80&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=$('#confetti');c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#4a12e8','#b264e6','#ffc83d','#14a46c'][i%4]};animation-delay:${Math.random()*.5}s"></i>`).join('')}}
+function profile(open){$('#p-xp').textContent=S.xp;$('#p-st').textContent=S.streak;$('#p-ch').textContent=Object.values(S.done).filter(v=>v>=100).length+'/20';
+ $('#sheet').classList.toggle('open',open);$('#dim').classList.toggle('open',open);$('#sheet').setAttribute('aria-hidden',!open)}
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-go],.dim');if(!t)return;
+ if(t.dataset.go)show(t.dataset.go);
+ if(t.dataset.unit){cur.u=+t.dataset.unit;show('unit')}
+ if(t.dataset.ch){start({ch:+t.dataset.ch})}
+ if(t.dataset.ex){start({ex:t.dataset.ex})}
+ if(t.hasAttribute('data-quit')){if(speechSynthesis)speechSynthesis.cancel();show('unit')}
+ if(t.hasAttribute('data-profile'))profile(true);
+ if(t.id==='dim')profile(false);
+ if(t.id==='reset'){S={done:{},xp:0,streak:0};save();profile(false);show('units')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')profile(false)});
+show('welcome');
+</script>
+</body>
+</html>
